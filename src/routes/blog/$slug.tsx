@@ -1,3 +1,4 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
@@ -5,12 +6,15 @@ import { ArticleCard } from "@/components/site/ArticleCard";
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
 import { Container } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
-import { articles, findArticle } from "@/lib/articles";
+import { articleQuery, articlesQuery } from "@/lib/articles.query";
 import { toFa } from "@/lib/format";
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => {
-    const article = findArticle(params.slug);
+  loader: async ({ params, context }) => {
+    const [article] = await Promise.all([
+      context.queryClient.ensureQueryData(articleQuery(params.slug)),
+      context.queryClient.ensureQueryData(articlesQuery),
+    ]);
     if (!article) throw notFound();
     return { article };
   },
@@ -43,6 +47,7 @@ export const Route = createFileRoute("/blog/$slug")({
 
 function ArticlePage() {
   const { article } = Route.useLoaderData();
+  const { data: articles } = useSuspenseQuery(articlesQuery);
   const related = articles.filter((a) => a.slug !== article.slug).slice(0, 2);
 
   return (
@@ -108,9 +113,9 @@ function ArticlePage() {
             })}
           </div>
 
-          <div className="mt-12 rounded-3xl bg-primary p-8 text-primary-foreground sm:p-10">
+          <div className="mt-12 rounded-3xl bg-panel p-8 text-panel-foreground sm:p-10">
             <h2 className="text-xl font-bold">رسیدگی به ساختمان را به ما بسپارید</h2>
-            <p className="mt-3 leading-8 text-primary-foreground/70">
+            <p className="mt-3 leading-8 text-panel-foreground/70">
               برای بررسی نیازهای ساختمان و انتخاب بسته مناسب، درخواست مشاوره ثبت کنید.
             </p>
             <Button asChild size="xl" variant="brand" className="mt-6">

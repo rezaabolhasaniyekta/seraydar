@@ -1,15 +1,19 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Building, Clock, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react";
 
 import { ContactForm } from "@/components/site/ContactForm";
+import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
 import { Container, PageHero } from "@/components/site/Section";
-import { districts, site } from "@/lib/site";
+import { districtsQuery } from "@/lib/districts.query";
+import { site } from "@/lib/site";
 
 const title = "تماس با ما | سرایدار اشتراکی تهران";
 const description =
   "راه‌های ارتباط با سرایدار اشتراکی تهران: تماس تلفنی، واتساپ و فرم تماس. محدوده فعالیت و ساعات پاسخ‌گویی.";
 
 export const Route = createFileRoute("/contact")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(districtsQuery),
   head: () => ({
     meta: [
       { title },
@@ -21,6 +25,8 @@ export const Route = createFileRoute("/contact")({
     ],
   }),
   component: ContactPage,
+  errorComponent: RouteError,
+  notFoundComponent: RouteNotFound,
 });
 
 function InfoRow({
@@ -61,6 +67,8 @@ function InfoRow({
 }
 
 function ContactPage() {
+  const { data: districts } = useSuspenseQuery(districtsQuery);
+
   return (
     <>
       <PageHero
@@ -112,22 +120,22 @@ function ContactPage() {
               </ul>
             </div>
 
-            <div className="rounded-3xl bg-primary p-7 text-primary-foreground sm:p-8">
+            <div className="rounded-3xl bg-panel p-7 text-panel-foreground sm:p-8">
               <div className="flex items-center gap-3">
                 <Building className="size-5 text-brand" />
                 <h2 className="text-xl font-bold">اطلاعات شرکت</h2>
               </div>
               <dl className="mt-5 space-y-3 text-sm">
                 <div className="flex justify-between gap-4">
-                  <dt className="text-primary-foreground/60">نام</dt>
+                  <dt className="text-panel-foreground/60">نام</dt>
                   <dd className="font-medium">{site.name}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-primary-foreground/60">زمینه فعالیت</dt>
+                  <dt className="text-panel-foreground/60">زمینه فعالیت</dt>
                   <dd className="font-medium">خدمات نظافت و سرایداری اشتراکی</dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-primary-foreground/60">محدوده خدمات</dt>
+                  <dt className="text-panel-foreground/60">محدوده خدمات</dt>
                   <dd className="font-medium">شهر تهران</dd>
                 </div>
               </dl>

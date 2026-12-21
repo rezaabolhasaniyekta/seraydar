@@ -23,7 +23,7 @@ export function PackageCards({ packages }: { packages: ServicePackage[] }) {
           className={cn(
             "relative flex flex-col rounded-3xl border p-7 sm:p-8",
             pkg.isFeatured
-              ? "border-primary bg-primary text-primary-foreground shadow-soft lg:-my-3"
+              ? "border-panel bg-panel text-panel-foreground shadow-soft lg:-my-3"
               : "border-border bg-card",
           )}
         >
@@ -36,7 +36,7 @@ export function PackageCards({ packages }: { packages: ServicePackage[] }) {
           <p
             className={cn(
               "mt-2 text-sm",
-              pkg.isFeatured ? "text-primary-foreground/70" : "text-muted-foreground",
+              pkg.isFeatured ? "text-panel-foreground/70" : "text-muted-foreground",
             )}
           >
             {pkg.tagline}
@@ -50,7 +50,7 @@ export function PackageCards({ packages }: { packages: ServicePackage[] }) {
           <p
             className={cn(
               "mt-1 text-xs",
-              pkg.isFeatured ? "text-primary-foreground/60" : "text-muted-foreground",
+              pkg.isFeatured ? "text-panel-foreground/60" : "text-muted-foreground",
             )}
           >
             {pkg.priceNote}

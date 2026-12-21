@@ -16,16 +16,22 @@ import { RequestForm } from "@/components/site/RequestForm";
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
 import { Container, SectionHeading } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
-import { articles } from "@/lib/articles";
+import { latestArticlesQuery } from "@/lib/articles.query";
+import { districtsQuery } from "@/lib/districts.query";
 import { toFa } from "@/lib/format";
 import { packagesQuery } from "@/lib/packages.query";
 import { services } from "@/lib/services";
-import { districts, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 const title = "سرایدار اشتراکی تهران | سرایداری حرفه‌ای، با هزینه‌ای اشتراکی";
 
 export const Route = createFileRoute("/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(packagesQuery),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(packagesQuery),
+      context.queryClient.ensureQueryData(districtsQuery),
+      context.queryClient.ensureQueryData(latestArticlesQuery),
+    ]),
   head: () => ({
     meta: [
       { title },
@@ -73,7 +79,8 @@ const steps = [
 
 function Index() {
   const { data: packages } = useSuspenseQuery(packagesQuery);
-  const latest = articles.slice(0, 3);
+  const { data: districts } = useSuspenseQuery(districtsQuery);
+  const { data: latest } = useSuspenseQuery(latestArticlesQuery);
 
   return (
     <>
@@ -187,7 +194,7 @@ function Index() {
         </Container>
       </section>
 
-      <section className="bg-primary py-16 text-primary-foreground sm:py-24">
+      <section className="bg-panel py-16 text-panel-foreground sm:py-24">
         <Container>
           <SectionHeading
             tone="dark"
@@ -198,13 +205,13 @@ function Index() {
             {steps.map((step, i) => (
               <li
                 key={step.title}
-                className="rounded-2xl border border-primary-foreground/10 bg-primary-foreground/5 p-6"
+                className="rounded-2xl border border-panel-foreground/10 bg-panel-foreground/5 p-6"
               >
                 <span className="grid size-11 place-items-center rounded-full bg-brand text-lg font-extrabold text-brand-foreground">
                   {toFa(i + 1)}
                 </span>
                 <h3 className="mt-5 text-lg font-bold">{step.title}</h3>
-                <p className="mt-2 text-sm leading-7 text-primary-foreground/70">{step.text}</p>
+                <p className="mt-2 text-sm leading-7 text-panel-foreground/70">{step.text}</p>
               </li>
             ))}
           </ol>
@@ -243,7 +250,7 @@ function Index() {
               description="مشخصات ساختمان را وارد کنید تا برای بررسی نیازها و پیشنهاد بسته مناسب با شما تماس بگیریم."
             />
           </div>
-          <RequestForm packages={packages} />
+          <RequestForm packages={packages} districts={districts} />
         </Container>
       </section>
 

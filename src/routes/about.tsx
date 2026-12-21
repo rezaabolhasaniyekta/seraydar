@@ -133,11 +133,11 @@ function AboutPage() {
 
       <section className="pb-16 sm:pb-24">
         <Container>
-          <div className="rounded-3xl bg-primary px-6 py-12 text-center text-primary-foreground sm:px-12">
+          <div className="rounded-3xl bg-panel px-6 py-12 text-center text-panel-foreground sm:px-12">
             <h2 className="text-2xl font-bold sm:text-3xl">
               ساختمان شما هم می‌تواند منظم‌تر باشد
             </h2>
-            <p className="mx-auto mt-4 max-w-xl leading-8 text-primary-foreground/70">
+            <p className="mx-auto mt-4 max-w-xl leading-8 text-panel-foreground/70">
               برای آشنایی بیشتر با مدل اشتراکی و بررسی شرایط ساختمانتان، درخواست مشاوره ثبت کنید.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">

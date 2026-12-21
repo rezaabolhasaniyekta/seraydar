@@ -32,7 +32,10 @@ use the editor.
 ## Project rules
 
 - Shared header and footer live in `src/routes/__root.tsx`; site-wide pieces go in `src/components/site/`. Why: every page keeps one consistent frame.
-- Business details (name, phone, WhatsApp, address, districts) are read from `src/lib/site.ts` only. Why: one place to change them.
+- Business details (name, phone, WhatsApp, address) and the header menu are read from `src/lib/site.ts` only. Why: one place to change them.
+- Districts and blog articles are read from their tables through `src/lib/districts.functions.ts` and `src/lib/articles.functions.ts`, never hard-coded. Why: the owner edits them without a code change.
 - Packages and prices are read from the `packages` table through `src/lib/packages.functions.ts`, never hard-coded. Why: the owner edits them without a code change.
 - Form submissions are validated with the schemas in `src/lib/forms.schema.ts` on both client and server, and stored via server functions with insert-only access for visitors. Why: leads must be stored and never publicly readable.
-- Blog articles are plain data in `src/lib/articles.ts` until an admin panel exists. Why: keeps the shape ready to move to the database.
+- Sign-in uses Supabase Auth; signed-in pages live under `src/routes/_authenticated/` and the sign-in page is `/login`. Why: one client-side gate for the whole private area.
+- Roles live in `user_roles` and are checked with `has_role()` in RLS; payments are written only by server code after gateway verification. Why: a browser must never grant itself access or mark a payment paid.
+- Dark navy blocks use the `panel` tokens, not `primary`, which turns green in dark mode. Why: both themes stay consistent.

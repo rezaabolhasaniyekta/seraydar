@@ -1,9 +1,11 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 
 import { ArticleCard } from "@/components/site/ArticleCard";
+import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
 import { Container, PageHero } from "@/components/site/Section";
-import { articles } from "@/lib/articles";
+import { articlesQuery } from "@/lib/articles.query";
 import { toFa } from "@/lib/format";
 
 const title = "مجله ساختمان | سرایدار اشتراکی تهران";
@@ -11,6 +13,7 @@ const description =
   "مقاله‌های کاربردی درباره نظافت مشاعات، مدیریت هزینه‌ها و نگه‌داری ساختمان‌های مسکونی برای مدیران ساختمان و ساکنان.";
 
 export const Route = createFileRoute("/blog/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(articlesQuery),
   head: () => ({
     meta: [
       { title },
@@ -22,9 +25,12 @@ export const Route = createFileRoute("/blog/")({
     ],
   }),
   component: BlogPage,
+  errorComponent: RouteError,
+  notFoundComponent: RouteNotFound,
 });
 
 function BlogPage() {
+  const { data: articles } = useSuspenseQuery(articlesQuery);
   const [featured, ...rest] = articles;
 
   return (

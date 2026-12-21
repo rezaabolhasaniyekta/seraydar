@@ -57,10 +57,10 @@ function ServicesPage() {
 
       <section className="pb-16 sm:pb-24">
         <Container>
-          <div className="grid overflow-hidden rounded-3xl bg-primary text-primary-foreground md:grid-cols-2">
+          <div className="grid overflow-hidden rounded-3xl bg-panel text-panel-foreground md:grid-cols-2">
             <div className="p-8 sm:p-12">
               <h2 className="text-2xl font-bold sm:text-3xl">خدمت مورد نیازتان را پیدا نکردید؟</h2>
-              <p className="mt-4 leading-8 text-primary-foreground/70">
+              <p className="mt-4 leading-8 text-panel-foreground/70">
                 هر ساختمان شرایط خودش را دارد. نیازهایتان را با ما در میان بگذارید تا برنامه‌ای
                 متناسب با ساختمان شما پیشنهاد دهیم.
               </p>

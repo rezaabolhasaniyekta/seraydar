@@ -15,26 +15,16 @@ export const site = {
   hours: "شنبه تا پنجشنبه، ۸ صبح تا ۶ عصر",
 } as const;
 
-export const navItems = [
-  { to: "/", label: "صفحه اصلی" },
-  { to: "/services", label: "خدمات ما" },
-  { to: "/packages", label: "بسته‌ها و قیمت‌ها" },
-  { to: "/about", label: "درباره ما" },
-  { to: "/blog", label: "مجله ساختمان" },
+// Header shows mainNav; everything else sits under the «بیشتر» menu.
+export const mainNav = [
+  { to: "/", label: "خانه" },
+  { to: "/services", label: "خدمات" },
+  { to: "/packages", label: "بسته‌ها" },
+  { to: "/login", label: "ورود مشتریان" },
   { to: "/contact", label: "تماس با ما" },
 ] as const;
 
-export const districts = [
-  "سعادت‌آباد",
-  "شهرک غرب",
-  "ونک",
-  "یوسف‌آباد",
-  "پونک",
-  "جنت‌آباد",
-  "صادقیه",
-  "گیشا",
-  "پاسداران",
-  "نیاوران",
-  "تهرانپارس",
-  "نارمک",
+export const moreNav = [
+  { to: "/blog", label: "مجله ساختمان" },
+  { to: "/about", label: "درباره ما" },
 ] as const;

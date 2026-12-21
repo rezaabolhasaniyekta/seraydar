@@ -17,15 +17,16 @@ import { Textarea } from "@/components/ui/textarea";
 import { submitServiceRequest } from "@/lib/forms.functions";
 import { fieldErrors, normalizeMobile, serviceRequestSchema } from "@/lib/forms.schema";
 import type { ServicePackage } from "@/lib/packages.functions";
-import { districts } from "@/lib/site";
 
 const NO_PACKAGE = "none";
 
 export function RequestForm({
   packages,
+  districts,
   defaultPackage,
 }: {
   packages: ServicePackage[];
+  districts: string[];
   defaultPackage?: string;
 }) {
   const submit = useServerFn(submitServiceRequest);

@@ -36,7 +36,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mt-4 text-base leading-8",
-            tone === "dark" ? "text-primary-foreground/70" : "text-muted-foreground",
+            tone === "dark" ? "text-panel-foreground/70" : "text-muted-foreground",
           )}
         >
           {description}

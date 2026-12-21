@@ -5,6 +5,7 @@ import { Check } from "lucide-react";
 import { RequestForm } from "@/components/site/RequestForm";
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
 import { Container } from "@/components/site/Section";
+import { districtsQuery } from "@/lib/districts.query";
 import { packagesQuery } from "@/lib/packages.query";
 
 const title = "درخواست مشاوره | سرایدار اشتراکی تهران";
@@ -16,7 +17,11 @@ export const Route = createFileRoute("/request")({
     const value = search["package"];
     return typeof value === "string" && value.length <= 50 ? { package: value } : {};
   },
-  loader: ({ context }) => context.queryClient.ensureQueryData(packagesQuery),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(packagesQuery),
+      context.queryClient.ensureQueryData(districtsQuery),
+    ]),
   head: () => ({
     meta: [
       { title },
@@ -40,6 +45,7 @@ const points = [
 
 function RequestPage() {
   const { data: packages } = useSuspenseQuery(packagesQuery);
+  const { data: districts } = useSuspenseQuery(districtsQuery);
   const search = Route.useSearch();
 
   return (
@@ -65,9 +71,14 @@ function RequestPage() {
           </ul>
         </div>
         {search.package ? (
-          <RequestForm key={search.package} packages={packages} defaultPackage={search.package} />
+          <RequestForm
+            key={search.package}
+            packages={packages}
+            districts={districts}
+            defaultPackage={search.package}
+          />
         ) : (
-          <RequestForm packages={packages} />
+          <RequestForm packages={packages} districts={districts} />
         )}
       </Container>
     </section>
