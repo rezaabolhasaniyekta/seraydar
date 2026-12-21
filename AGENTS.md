@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Shared header and footer live in `src/routes/__root.tsx`; site-wide pieces go in `src/components/site/`. Why: every page keeps one consistent frame.
+- Business details (name, phone, WhatsApp, address, districts) are read from `src/lib/site.ts` only. Why: one place to change them.
+- Packages and prices are read from the `packages` table through `src/lib/packages.functions.ts`, never hard-coded. Why: the owner edits them without a code change.
+- Form submissions are validated with the schemas in `src/lib/forms.schema.ts` on both client and server, and stored via server functions with insert-only access for visitors. Why: leads must be stored and never publicly readable.
+- Blog articles are plain data in `src/lib/articles.ts` until an admin panel exists. Why: keeps the shape ready to move to the database.
